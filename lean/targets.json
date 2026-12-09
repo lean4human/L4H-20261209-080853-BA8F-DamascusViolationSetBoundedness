@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-080853-BA8F-DamascusViolationSetBoundedness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive integers $m,n$, define\n$$\nH_m=\\left\\{x\\in(0,\\infty)^m : \\prod_{j=1}^m x_j=1\\right\\},\n\\qquad\n\\mathcal I_n^m=\\left\\{x\\in H_m :\n\\sum_{j=1}^m \\frac{x_j^n-1}{x_j^{n+1}+1}>0\\right\\}.\n$$\n\nFor which pairs $(m,n)$ is $\\mathcal I_n^m$ bounded in $\\mathbb R^m$? Prove the following classification.\n$$\n\\mathcal I_n^m\\text{ is bounded}\n\\quad\\Longleftrightarrow\\quad\nm\\le 3\\ \\lor\\ (m=4\\ \\land\\ n\\le 4)\\ \\lor\\ (m\\in\\{5,6\\}\\ \\land\\ n=1).\n$$",
+          "title": "Boundedness of the violation sets for the generalized Damascus inequality",
+          "value": "The classification identifies exactly when a positive product-one tuple can have arbitrarily large norm while violating the inequality, and when all violating tuples are confined to a bounded region."
+        },
+        "zh": {
+          "statement": "对正整数 $m,n$，定义\n$$\nH_m=\\left\\{x\\in(0,\\infty)^m : \\prod_{j=1}^m x_j=1\\right\\},\n\\qquad\n\\mathcal I_n^m=\\left\\{x\\in H_m :\n\\sum_{j=1}^m \\frac{x_j^n-1}{x_j^{n+1}+1}>0\\right\\}.\n$$\n\n求所有使 $\\mathcal I_n^m$ 在 $\\mathbb R^m$ 中有界的数对 $(m,n)$。证明下列分类。\n$$\n\\mathcal I_n^m\\text{ 有界}\n\\quad\\Longleftrightarrow\\quad\nm\\le 3\\ \\lor\\ (m=4\\ \\land\\ n\\le 4)\\ \\lor\\ (m\\in\\{5,6\\}\\ \\land\\ n=1).\n$$",
+          "title": "广义大马士革不等式违例集的有界性",
+          "value": "该分类精确判定在哪些维数与指数下，乘积为一的正实数违例元组的范数可以任意大，以及在哪些情形下所有违例元组均落在有界区域内。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chanatip Sujsuntinukul",
+          "Christophe Chesneau"
+        ],
+        "locator": "Section 5, p. 19, final paragraph, Question (ii), “is bounded”. Sources for the objects are equation (1) and H_m on p. 2 and the definition of the violation set at the start of Section 5, p. 13. Printed and PDF pages agree.",
+        "path": "README.md",
+        "prior_credit": "Sujsuntinukul and Chesneau pose Question (ii) for arbitrary dimension. Their Theorem 5.2 proves boundedness for m = 3 and n ≥ 4. The three-branch classification for all positive m and n is the answer proved by TrureTuring at the cited commit.\n\nSujsuntinukul 与 Chesneau 提出任意维数下的第（ii）问，其定理 5.2 证明了 m = 3、n ≥ 4 时的有界性。所引固定提交中的 TrureTuring 定理给出所有正整数 m、n 的三分支完整分类。",
+        "revision": "49fbda5419ac63452603c10af2b4dd6805bbb528",
+        "sha256": "3b4dd734164929c145e5e48461e01ac970de557cc5752d208f7079792aeb2833"
+      },
+      "state": "preparing",
+      "target_digest": "281a48625435b941f6d613241e88ccbbe4f7e5a347048bb2bbebf2516c3b0e3a"
+    }
+  }
 }
