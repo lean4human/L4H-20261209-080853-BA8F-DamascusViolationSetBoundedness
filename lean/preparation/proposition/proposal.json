@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Both $m$ and $n$ range over the positive integers.",
+      "id": "positive-parameters",
+      "lean_fragment": "∀ m n : ℕ, 1 ≤ m → 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "H_m=\\left\\{x\\in(0,\\infty)^m : \\prod_{j=1}^m x_j=1\\right\\}",
+      "id": "positive-product-one",
+      "lean_fragment": "def DamascusBoundedness.H (m : ℕ) : Set (Fin m → ℝ) :=\n  {x | (∀ j, 0 < x j) ∧ (∏ j, x j) = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{x_j^n-1}{x_j^{n+1}+1}>0",
+      "id": "damascus-summand",
+      "lean_fragment": "noncomputable def DamascusBoundedness.term (n : ℕ) (x : ℝ) : ℝ :=\n  (x ^ n - 1) / (x ^ (n + 1) + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal I_n^m=\\left\\{x\\in H_m :\n\\sum_{j=1}^m \\frac{x_j^n-1}{x_j^{n+1}+1}>0\\right\\}.",
+      "id": "strict-violation",
+      "lean_fragment": "def DamascusBoundedness.I (n m : ℕ) : Set (Fin m → ℝ) :=\n  {x | x ∈ DamascusBoundedness.H m ∧ 0 < (∑ j, DamascusBoundedness.term n (x j))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Boundedness is with respect to the usual sup norm on $\\mathbb R^m$.",
+      "id": "boundedness",
+      "lean_fragment": "Bornology.IsBounded (DamascusBoundedness.I n m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For which pairs $(m,n)$ is $\\mathcal I_n^m$ bounded in $\\mathbb R^m$? Prove the following classification.\n$$\n\\mathcal I_n^m\\text{ is bounded}\n\\quad\\Longleftrightarrow\\quad\nm\\le 3\\ \\lor\\ (m=4\\ \\land\\ n\\le 4)\\ \\lor\\ (m\\in\\{5,6\\}\\ \\land\\ n=1).\n$$",
+      "id": "classification-both-directions",
+      "lean_fragment": "(Bornology.IsBounded (DamascusBoundedness.I n m) ↔\n      m ≤ 3 ∨ (m = 4 ∧ n ≤ 4) ∨ ((m = 5 ∨ m = 6) ∧ n = 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-49fbda5419ac63452603c10af2b4dd6805bbb528",
+  "reading": {
+    "en": {
+      "contribution": "The target states the exact boundedness classification over all positive integer dimensions and exponents through the paper's product-one constraint and strict violation sum.",
+      "credit": "Chanatip Sujsuntinukul and Christophe Chesneau pose Question (ii) and establish Theorem 5.2 for m = 3 and n ≥ 4. TrureTuring supplies the full classification in the pinned declaration DamascusViolationSetBoundedness.result.",
+      "motivation": "Knowing exactly when the violation set is bounded identifies which positive product-one inequalities can fail at arbitrarily large tuple norm.",
+      "statement": "For positive integers $m,n$, define\n$$\nH_m=\\left\\{x\\in(0,\\infty)^m : \\prod_{j=1}^m x_j=1\\right\\},\n\\qquad\n\\mathcal I_n^m=\\left\\{x\\in H_m :\n\\sum_{j=1}^m \\frac{x_j^n-1}{x_j^{n+1}+1}>0\\right\\}.\n$$\n\nFor which pairs $(m,n)$ is $\\mathcal I_n^m$ bounded in $\\mathbb R^m$? Prove the following classification.\n$$\n\\mathcal I_n^m\\text{ is bounded}\n\\quad\\Longleftrightarrow\\quad\nm\\le 3\\ \\lor\\ (m=4\\ \\land\\ n\\le 4)\\ \\lor\\ (m\\in\\{5,6\\}\\ \\land\\ n=1).\n$$",
+      "title": "Boundedness of the violation sets for the generalized Damascus inequality"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题直接表达原文的乘积约束与严格违例条件，并对每个正整数维数和指数给出有界性的双向分类。",
+      "credit": "Chanatip Sujsuntinukul 与 Christophe Chesneau 提出第（ii）问，并在定理 5.2 证明 m = 3、n ≥ 4 的有界性。固定版本的 TrureTuring 声明给出完整分类。",
+      "motivation": "完整分类给出广义大马士革不等式在哪些维数和指数下可以在范数任意大的乘积为一的正实数元组上失效。",
+      "statement": "对正整数 $m,n$，定义\n$$\nH_m=\\left\\{x\\in(0,\\infty)^m : \\prod_{j=1}^m x_j=1\\right\\},\n\\qquad\n\\mathcal I_n^m=\\left\\{x\\in H_m :\n\\sum_{j=1}^m \\frac{x_j^n-1}{x_j^{n+1}+1}>0\\right\\}.\n$$\n\n求所有使 $\\mathcal I_n^m$ 在 $\\mathbb R^m$ 中有界的数对 $(m,n)$。证明下列分类。\n$$\n\\mathcal I_n^m\\text{ 有界}\n\\quad\\Longleftrightarrow\\quad\nm\\le 3\\ \\lor\\ (m=4\\ \\land\\ n\\le 4)\\ \\lor\\ (m\\in\\{5,6\\}\\ \\land\\ n=1).\n$$",
+      "title": "广义大马士革不等式违例集的有界性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-080853-BA8F-DamascusViolationSetBoundedness",
+  "review_scope": {
+    "boundary_cases": "The paper's cases m = 1 and m = 2 give empty violation sets at every positive n. The classification's first unbounded pairs are (4,5), (5,2), and (7,1).",
+    "correspondence": {
+      "conclusion": "The violation set is bounded exactly if m ≤ 3, or m = 4 and n ≤ 4, or m is 5 or 6 and n = 1. The equivalence gives a decision for every positive pair.",
+      "correspondence": "The coordinate product and strict sum are written directly using Mathlib finite operators. Bornology.IsBounded in the finite product expresses existence of a uniform sup-norm bound. The three branches occur in the same equivalence as in the frozen README.",
+      "definitions": "Each tuple is a function from Fin m to ℝ. Its coordinates are positive with product one. The violation sum uses the quotient from equation (1) and must be strictly positive.",
+      "hypotheses": "The statement ranges independently over positive integer dimensions and exponents. For every pair the violation set retains the positivity and product conditions of H_m.",
+      "reviewer": "site-review-2IG-Ltz-MOawl9PUfjmS7LYzQ39hSSPDYCNobgNqJWY",
+      "scope": "The original question is the arbitrary-dimensional boundedness question on p. 19. Theorem 5.2 handles the nonempty three-dimensional cases n ≥ 4. The full answer is credited to the pinned TrureTuring classification.",
+      "source_statement": "Sujsuntinukul and Chesneau, Variants of the Damascus inequality, arXiv:2601.00916v4, Section 5, p. 19, Question (ii). Equation (1) and H_m occur on p. 2, and the strict violation set is defined on p. 13."
+    },
+    "dependencies": "The frozen target defines its objects with Mathlib. The proposed proof imports the fixed TrureTuring module and uses its result, whose claim reduces to the frozen proposition.",
+    "domains": "The indices m and n are positive natural numbers. Tuples are finite real coordinate families in the ambient sup norm. The positive product-one condition restricts the violation set.",
+    "nonvacuity": "The paper supplies a strict violation in dimension three at n = 4. Padding that tuple with a coordinate one gives a strict violation in the bounded case (4,4). The complementary region includes the unbounded case (4,5).",
+    "preparer": "site-publication-49fbda5419ac63452603c10af2b4dd6805bbb528",
+    "reviewer": "site-review-2IG-Ltz-MOawl9PUfjmS7LYzQ39hSSPDYCNobgNqJWY",
+    "source_sha256": "3b4dd734164929c145e5e48461e01ac970de557cc5752d208f7079792aeb2833",
+    "target_digest": "281a48625435b941f6d613241e88ccbbe4f7e5a347048bb2bbebf2516c3b0e3a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chanatip Sujsuntinukul",
+      "Christophe Chesneau"
+    ],
+    "locator": "Section 5, p. 19, final paragraph, Question (ii), “is bounded”. Sources for the objects are equation (1) and H_m on p. 2 and the definition of the violation set at the start of Section 5, p. 13. Printed and PDF pages agree.",
+    "path": "README.md",
+    "prior_credit": "Sujsuntinukul and Chesneau pose Question (ii) for arbitrary dimension. Their Theorem 5.2 proves boundedness for m = 3 and n ≥ 4. The three-branch classification for all positive m and n is the answer proved by TrureTuring at the cited commit.\n\nSujsuntinukul 与 Chesneau 提出任意维数下的第（ii）问，其定理 5.2 证明了 m = 3、n ≥ 4 时的有界性。所引固定提交中的 TrureTuring 定理给出所有正整数 m、n 的三分支完整分类。",
+    "revision": "49fbda5419ac63452603c10af2b4dd6805bbb528",
+    "sha256": "3b4dd734164929c145e5e48461e01ac970de557cc5752d208f7079792aeb2833"
+  },
+  "source_digest": "3b4dd734164929c145e5e48461e01ac970de557cc5752d208f7079792aeb2833",
+  "sources": {
+    "README.md": {
+      "sha256": "3b4dd734164929c145e5e48461e01ac970de557cc5752d208f7079792aeb2833"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Normed.Ring.Lemmas\nimport Mathlib.Algebra.BigOperators.Fin\n\nopen scoped BigOperators\n\n/-- The summand in equation (1) of the generalized Damascus inequality. -/\nnoncomputable def DamascusBoundedness.term (n : ℕ) (x : ℝ) : ℝ :=\n  (x ^ n - 1) / (x ^ (n + 1) + 1)\n\n/-- The positive real tuples with coordinate product one. -/\ndef DamascusBoundedness.H (m : ℕ) : Set (Fin m → ℝ) :=\n  {x | (∀ j, 0 < x j) ∧ (∏ j, x j) = 1}\n\n/-- The tuples in H for which the sum in equation (1) is strictly positive. -/\ndef DamascusBoundedness.I (n m : ℕ) : Set (Fin m → ℝ) :=\n  {x | x ∈ DamascusBoundedness.H m ∧ 0 < (∑ j, DamascusBoundedness.term n (x j))}\n\n/-- Sujsuntinukul and Chesneau, Section 5, Question (ii), in classification form. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m n : ℕ, 1 ≤ m → 1 ≤ n →\n    (Bornology.IsBounded (DamascusBoundedness.I n m) ↔\n      m ≤ 3 ∨ (m = 4 ∧ n ≤ 4) ∨ ((m = 5 ∨ m = 6) ∧ n = 1))\n",
+    "state": "preparing",
+    "target_digest": "281a48625435b941f6d613241e88ccbbe4f7e5a347048bb2bbebf2516c3b0e3a"
+  },
+  "target_id": "proposition"
+}

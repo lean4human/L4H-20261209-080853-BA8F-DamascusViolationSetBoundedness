@@ -24,6 +24,30 @@
           "value": "该分类精确判定在哪些维数与指数下，乘积为一的正实数违例元组的范数可以任意大，以及在哪些情形下所有违例元组均落在有界区域内。"
         }
       },
+      "review": {
+        "boundary_cases": "The paper's cases m = 1 and m = 2 give empty violation sets at every positive n. The classification's first unbounded pairs are (4,5), (5,2), and (7,1).",
+        "correspondence": {
+          "conclusion": "The violation set is bounded exactly if m ≤ 3, or m = 4 and n ≤ 4, or m is 5 or 6 and n = 1. The equivalence gives a decision for every positive pair.",
+          "correspondence": "The coordinate product and strict sum are written directly using Mathlib finite operators. Bornology.IsBounded in the finite product expresses existence of a uniform sup-norm bound. The three branches occur in the same equivalence as in the frozen README.",
+          "definitions": "Each tuple is a function from Fin m to ℝ. Its coordinates are positive with product one. The violation sum uses the quotient from equation (1) and must be strictly positive.",
+          "hypotheses": "The statement ranges independently over positive integer dimensions and exponents. For every pair the violation set retains the positivity and product conditions of H_m.",
+          "reviewer": "site-review-2IG-Ltz-MOawl9PUfjmS7LYzQ39hSSPDYCNobgNqJWY",
+          "scope": "The original question is the arbitrary-dimensional boundedness question on p. 19. Theorem 5.2 handles the nonempty three-dimensional cases n ≥ 4. The full answer is credited to the pinned TrureTuring classification.",
+          "source_statement": "Sujsuntinukul and Chesneau, Variants of the Damascus inequality, arXiv:2601.00916v4, Section 5, p. 19, Question (ii). Equation (1) and H_m occur on p. 2, and the strict violation set is defined on p. 13."
+        },
+        "dependencies": "The frozen target defines its objects with Mathlib. The proposed proof imports the fixed TrureTuring module and uses its result, whose claim reduces to the frozen proposition.",
+        "domains": "The indices m and n are positive natural numbers. Tuples are finite real coordinate families in the ambient sup norm. The positive product-one condition restricts the violation set.",
+        "evidence": {
+          "audit_sha256": "ba48ecb3312c87abcfc0e8774964bbaebd7e95abbe7ee09c1fc407d28f30fdc6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f6a27deef36be513b0991471ff96fe2f641b4c2499737cf122674f8a343eb4cc"
+        },
+        "nonvacuity": "The paper supplies a strict violation in dimension three at n = 4. Padding that tuple with a coordinate one gives a strict violation in the bounded case (4,4). The complementary region includes the unbounded case (4,5).",
+        "preparer": "site-publication-49fbda5419ac63452603c10af2b4dd6805bbb528",
+        "reviewer": "site-review-2IG-Ltz-MOawl9PUfjmS7LYzQ39hSSPDYCNobgNqJWY",
+        "source_sha256": "3b4dd734164929c145e5e48461e01ac970de557cc5752d208f7079792aeb2833",
+        "target_digest": "281a48625435b941f6d613241e88ccbbe4f7e5a347048bb2bbebf2516c3b0e3a"
+      },
       "source": {
         "authors": [
           "Chanatip Sujsuntinukul",
@@ -35,7 +59,7 @@
         "revision": "49fbda5419ac63452603c10af2b4dd6805bbb528",
         "sha256": "3b4dd734164929c145e5e48461e01ac970de557cc5752d208f7079792aeb2833"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "281a48625435b941f6d613241e88ccbbe4f7e5a347048bb2bbebf2516c3b0e3a"
     }
   }
