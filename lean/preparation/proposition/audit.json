@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimensions one and two and exponent one are included. Dimension zero and exponent zero are excluded by the explicit guards.",
+      "clause": "positive-parameters",
+      "conclusion": "For each guarded pair the target decides boundedness by an if-and-only-if classification. A bound may depend on that pair.",
+      "definitions": "Section 1, p. 2 assigns m to the number of real coordinates and n to the exponent of the numerator. The frozen definitions use the same roles.",
+      "dependencies": "The natural-number guards and finite coordinate type use standard Lean and Mathlib definitions without any TrureTuring import in Target.lean.",
+      "hypotheses": "The premises 1 ≤ m and 1 ≤ n implement positivity of the two natural parameters throughout the entire classification.",
+      "nonvacuity": "Every positive pair satisfies the guards. For example, both (3,4) and (4,5) are legitimate pairs and the classification gives different answers.",
+      "quantifiers": "The outer binders address every pair of positive integers independently. The m and n guards impose no upper bound and no relation between the two parameters.",
+      "scope_and_credit": "The paper introduces positive parameters on p. 2 and asks for arbitrary dimension on p. 19. The complete classification is the separate TrureTuring answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one the only admissible coordinate is one. A positive tuple with any coordinate equal to one is allowed if the full product is one.",
+      "clause": "positive-product-one",
+      "conclusion": "The frozen H is the same positive product-one set that equation (1) is evaluated on and that the violation predicate restricts.",
+      "definitions": "The function space Fin m → ℝ represents the m real coordinates of the source hypersurface. Lean indices start at zero and the paper starts at one.",
+      "dependencies": "The finite product comes from the imported Mathlib BigOperators infrastructure. Relabeling coordinates preserves the constraints.",
+      "hypotheses": "Membership in H requires both strict positivity of every coordinate and exact equality of the product to one.",
+      "nonvacuity": "The all-ones tuple belongs to H at each positive dimension. At m = 2 the tuple (2,1/2) also belongs to H.",
+      "quantifiers": "The finite indexing type has exactly m elements. Each coordinate is quantified individually for positivity and is counted once in the finite product.",
+      "scope_and_credit": "The product-one hypersurface comes from Sujsuntinukul and Chesneau on p. 2. The freezing uses their constraints for every positive dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scalar term vanishes at x = 1 for every positive n, which explains why padding by coordinates of one preserves the total.",
+      "clause": "damascus-summand",
+      "conclusion": "The scalar definition preserves the quotient in equation (1). The >0 at the end of the manuscript excerpt applies to the full sum.",
+      "definitions": "The numerator is the nth power minus one and the denominator is the (n+1)st power plus one. Both are formed in the real field.",
+      "dependencies": "Natural powers and division on ℝ come from Mathlib. The Lean definition keeps the same real quotient and the same exponents as the source.",
+      "hypotheses": "The positive x supplied by H makes x raised to n+1 positive, hence the denominator is strictly positive at every point in use.",
+      "nonvacuity": "For n = 1 the term equals 1/5 at x = 2 and is negative at x = 1/2. Its sign can vary among admissible coordinates.",
+      "quantifiers": "At each exponent n the same scalar function is applied to every indexed coordinate in the violation sum.",
+      "scope_and_credit": "Equation (1) on p. 2 supplies this summand for the generalized inequality. The p. 13 definition of the violation set reuses it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero sum belongs to the equality case of equation (1). In particular the all-ones tuple is in H and outside the violation set.",
+      "clause": "strict-violation",
+      "conclusion": "The predicate 0 < ∑ j, term n (x j) includes exactly the tuples where the source inequality fails on its domain.",
+      "definitions": "A violation is membership in H together with strict positivity of the sum. That strict sign is the complement of equation (1) within H.",
+      "dependencies": "The set predicate uses the frozen definitions H and term and the standard finite sum over all indices of Fin m.",
+      "hypotheses": "Only positive product-one tuples enter the violation set. Their summands all have positive denominators by coordinate positivity.",
+      "nonvacuity": "Theorem 3.1 gives a strictly violating triple for n = 4, while the p. 13 discussion explicitly records an empty violation set in dimension two.",
+      "quantifiers": "The definition uses every coordinate in the finite sum for each tuple of the chosen dimension and each fixed exponent.",
+      "scope_and_credit": "The strict violation set is defined at the start of Section 5, p. 13. This is the set used in all of the paper's subsequent questions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty sets are bounded, including dimension one and dimension two. On a nonempty product-one set an upper bound B ≥ 1 also gives xᵢ ≥ B^(1−m).",
+      "clause": "boundedness",
+      "conclusion": "This bornological predicate is equivalent to existence of a finite norm bound and thus expresses the boundedness asked on p. 19.",
+      "definitions": "The standard finite product norm on Fin m → ℝ is the maximum of the absolute values of the coordinates and induces the stated bornology.",
+      "dependencies": "Mathlib supplies the product norm and the equivalence of bornological boundedness with a uniform norm bound on the set.",
+      "hypotheses": "Coordinate positivity and product one constrain the set being measured. The bound itself concerns the ambient ℝ^m norm.",
+      "nonvacuity": "At (3,4) the violation set is nonempty by Theorem 3.1 and bounded by Theorem 5.2. At (4,5) the later escape family exceeds every norm bound.",
+      "quantifiers": "For every fixed positive pair, boundedness quantifies an ambient norm bound for all tuples in that pair's violation set.",
+      "scope_and_credit": "Theorem 5.2 on p. 13 gives boundedness for m = 3 and n ≥ 4. The manuscript's sup-norm formulation also agrees with its finite box description.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive thresholds change at (4,5), (5,2), and (7,1). In particular (5,2) is unbounded even though the three middle terms can sum to exactly one.",
+      "clause": "classification-both-directions",
+      "conclusion": "The reverse implication proves boundedness in all three listed regions. The forward implication excludes every complementary pair by unboundedness.",
+      "definitions": "Membership of m in {5,6} is represented by m = 5 ∨ m = 6. The final n = 1 condition applies to each of those dimensions.",
+      "dependencies": "The frozen statement depends on Mathlib and the three local definitions. The fixed proof uses bounded_cells and unbounded_cells in TrureTuring's result.",
+      "hypotheses": "Only m ≥ 1 and n ≥ 1 are premises. All three displayed classification alternatives occur in the right-hand side of the equivalence.",
+      "nonvacuity": "The bounded case (4,4) has a strict violation by padding the paper's (3,4) witness. For (4,5) a positive product-one escape family yields unboundedness.",
+      "quantifiers": "The equivalence is under the unrestricted positive m and n guards, so it gives a pointwise classification of every pair in the question.",
+      "scope_and_credit": "The paper asks Question (ii) on p. 19 without the full classification. TrureTuring's pinned result supplies the complete answer, and the paper retains credit for the question and its three-dimensional result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f6a27deef36be513b0991471ff96fe2f641b4c2499737cf122674f8a343eb4cc",
+  "repository": "lean4human/L4H-20261209-080853-BA8F-DamascusViolationSetBoundedness",
+  "reviewer_operation": "site-review-2IG-Ltz-MOawl9PUfjmS7LYzQ39hSSPDYCNobgNqJWY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed arXiv v4 PDF gives positive m and n, equation (1), and the positive product-one hypersurface on p. 2, then defines strict violation on p. 13. Question (ii) in the final paragraph of p. 19 asks whether this set is bounded for arbitrary dimension. Theorem 5.2 treats m = 3 and n ≥ 4, and cases where equation (1) always holds give empty sets. The frozen README asks for the full classification and displays the later three-branch answer. Target.lean preserves the guards, scalar quotient, domain and strict sum, and states both directions in the usual finite product bornology. The submitted publication metadata credits the authors for the question and the partial source result and attributes the full classification to the fixed TrureTuring declaration. Adjacent questions about coordinate-one separation, its converse relationship with boundedness, and nesting remain distinct.",
+  "source_digest": "3b4dd734164929c145e5e48461e01ac970de557cc5752d208f7079792aeb2833",
+  "target_id": "proposition"
+}
